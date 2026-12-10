@@ -155,6 +155,9 @@ Details of the model and the numerical methods are in [model](docs/model.md),
 
 ## Project documents
 
+The same pages are published as HTML by the `publish` job on every push to
+`main`: <https://lzm-opt.github.io/european-option-pricing-cpp/>.
+
 | Document | Contents |
 |---|---|
 | [requirements](docs/requirements.md) | Functional and non-functional requirements, acceptance criteria, traceability to tests |
