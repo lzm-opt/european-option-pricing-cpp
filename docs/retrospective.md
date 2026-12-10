@@ -34,10 +34,9 @@ European put, a premium of 0.518, and the deep in-the-money case prices within
 0.1 of immediate exercise.
 
 Monte Carlo at 262144 paths reports a standard error of 0.0054, which is 0.05%
-of the price. With antithetic variates and the control variate off, the same
-seed and path count gives a standard error several times larger; the two tests
-assert a reduction, not a fixed number, so the check survives changes to the
-sampler.
+of the price. Turning both variance reductions off at the same path count and
+seed raises it to 0.0288, a factor of 5.3; the two tests assert a reduction, not
+a fixed number, so the check survives changes to the sampler.
 
 Timing, medians of five repetitions, MSVC 19.44, contract 0, single thread:
 

@@ -77,9 +77,10 @@ estimator = mean(X) - beta (mean(Y) - E[Y])
 standard error = sqrt(var(X - beta Y) / n)
 ```
 
-For an at-the-money call this is worth roughly a factor of two to three in the
-standard error at the same path count; the control is free because both series
-come from the same draws.
+At 262144 paths on the reference contract the standard error is 0.0288 with
+neither reduction, 0.0203 with antithetic pairs only, 0.0110 with the control
+variate only, and 0.0054 with both, a factor of 5.3 at the same path count. The
+control is free because both series come from the same draws.
 
 Paths are processed in fixed blocks of 2048. A block keeps its own sums, threads
 take blocks in a strided order, and the block sums are combined in index order.

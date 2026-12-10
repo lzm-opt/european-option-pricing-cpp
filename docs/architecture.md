@@ -2,7 +2,7 @@
 
 ## 1. Artifacts
 
-One source tree produces four binaries:
+One source tree produces four targets:
 
 | Target | Kind | Purpose |
 |---|---|---|
@@ -111,7 +111,7 @@ guarantee, not a tolerance.
 |---|---|---|
 | Binomial tree | one vector of `n + 1` doubles | 4096 steps → 32 kB |
 | Trinomial lattice | two vectors of `2n + 1` doubles | 4096 steps → 131 kB total |
-| Monte Carlo | one `Block` per 2048 samples | 262k paths → 64 blocks, about 3 kB |
+| Monte Carlo | one `Block` per 2048 samples | 262k paths → 64 blocks, under 10 kB |
 | CLI | one `std::map` of option strings | fixed by the option count |
 
 No allocation happens inside a lattice inner loop, and none inside the Monte
