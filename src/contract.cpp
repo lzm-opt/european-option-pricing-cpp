@@ -66,4 +66,9 @@ double exercise_value(const Contract& contract, Kind kind, double spot) {
     return payoff(spot, contract.strike, kind);
 }
 
+double deterministic_price(const Contract& contract, Kind kind) {
+    return discount_factor(contract.rate, contract.maturity) *
+           payoff(forward_price(contract), contract.strike, kind);
+}
+
 }  // namespace option

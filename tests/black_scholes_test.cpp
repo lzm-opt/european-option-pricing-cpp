@@ -186,3 +186,16 @@ TEST_CASE("implied volatility accepts a wide range") {
     CHECK(solved.converged);
     CHECK(solved.volatility == doctest::Approx(1.5).epsilon(1e-5));
 }
+
+TEST_CASE("negative rates and dividend yields are accepted") {
+    Contract contract = standard();
+    contract.rate = -0.01;
+    contract.dividend_yield = 0.04;
+    const double call = option::black_scholes(contract, Kind::call);
+    const double put = option::black_scholes(contract, Kind::put);
+    const double parity = contract.spot * std::exp(-contract.dividend_yield * contract.maturity) -
+                          contract.strike * std::exp(-contract.rate * contract.maturity);
+    CHECK(call - put == doctest::Approx(parity).epsilon(1e-12));
+    CHECK(call > 0.0);
+    CHECK(put > 0.0);
+}

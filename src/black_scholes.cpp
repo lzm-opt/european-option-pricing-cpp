@@ -27,13 +27,6 @@ Coordinates coordinates(const Contract& contract) {
     return {d1, d1 - width};
 }
 
-/// Both zero volatility and zero maturity leave the terminal spot known, so the
-/// price collapses to a discounted payoff. The two limits share one formula.
-double deterministic_price(const Contract& contract, Kind kind) {
-    return discount_factor(contract.rate, contract.maturity) *
-           payoff(forward_price(contract), contract.strike, kind);
-}
-
 }  // namespace
 
 double black_scholes(const Contract& contract, Kind kind) {

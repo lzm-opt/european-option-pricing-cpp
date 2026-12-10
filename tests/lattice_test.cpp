@@ -103,3 +103,11 @@ TEST_CASE("lattice rejects invalid step counts") {
         option::trinomial_price(contract, Kind::call, Exercise::european, 0),
         std::invalid_argument);
 }
+
+TEST_CASE("a risk-neutral probability outside the unit interval throws") {
+    Contract contract = standard();
+    contract.rate = 1.0;
+    contract.volatility = 0.10;
+    CHECK_THROWS_AS(option::crr_price(contract, Kind::call, Exercise::european, 1),
+                    std::invalid_argument);
+}

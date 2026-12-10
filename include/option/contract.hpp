@@ -37,4 +37,8 @@ double payoff(double spot, double strike, Kind kind);
 /// Exercise value at an arbitrary spot, for early-exercise checks.
 double exercise_value(const Contract& contract, Kind kind, double spot);
 
+/// Price when the terminal spot is known: both the zero-volatility and the
+/// zero-maturity limit collapse to the discounted payoff of the forward.
+double deterministic_price(const Contract& contract, Kind kind);
+
 }  // namespace option

@@ -14,11 +14,6 @@ void check_steps(std::size_t steps) {
     }
 }
 
-double deterministic_price(const Contract& contract, Kind kind) {
-    return discount_factor(contract.rate, contract.maturity) *
-           payoff(forward_price(contract), contract.strike, kind);
-}
-
 }  // namespace
 
 double crr_price(const Contract& contract, Kind kind, Exercise exercise, std::size_t steps) {
