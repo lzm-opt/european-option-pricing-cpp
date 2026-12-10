@@ -50,3 +50,9 @@ Add a header and source pair, a doctest case file or a new `TEST_CASE` in the
 matching file, a benchmark workload, and a paragraph in `docs/methods.md`.
 Update the accuracy table in the README only with numbers produced by an actual
 run, and say which machine produced them.
+
+Every new capability also needs a row in `docs/requirements.md` with its
+acceptance criterion and a traceability entry, plus a line in
+`docs/architecture.md` if it changes a module boundary or a decision. Record
+anything that was measured, fixed or left open in `docs/retrospective.md`; that
+file is the one a reviewer reads to judge whether the work is understood.

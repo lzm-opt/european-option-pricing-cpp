@@ -115,7 +115,7 @@ matrix over four contracts is the `run_benchmarks` target; see
 
 ## Tests
 
-`ctest` runs 25 doctest cases plus a Python check of the command line, 26 in
+`ctest` runs 27 doctest cases plus a Python check of the command line, 28 in
 total. The suite covers the analytic prices against published values, put-call
 parity, Greeks against central differences, implied volatility round trips,
 lattice convergence, the American early exercise premium, Monte Carlo confidence
@@ -126,6 +126,8 @@ ctest --test-dir build -C Release --output-on-failure
 ctest --test-dir build -C Release -R cli_contract --output-on-failure
 ```
 
+CI runs the same suite in Release on Linux and Windows on every push.
+
 ## Layout
 
 ```
@@ -133,7 +135,7 @@ include/option/   public headers: contract, black_scholes, lattice, monte_carlo
 src/              implementations and the CLI
 tests/            doctest cases and the command line check
 benchmarks/       Google Benchmark workloads
-docs/             model notes, numerical methods, timing
+docs/             requirements, architecture, model, methods, benchmarks, post-analysis
 scripts/          verify.sh and verify.ps1
 third_party/      pinned doctest and Google Benchmark archives, with licenses
 ```
@@ -150,3 +152,14 @@ third_party/      pinned doctest and Google Benchmark archives, with licenses
 
 Details of the model and the numerical methods are in [model](docs/model.md),
 [methods](docs/methods.md) and [benchmarks](docs/benchmarks.md).
+
+## Project documents
+
+| Document | Contents |
+|---|---|
+| [requirements](docs/requirements.md) | Functional and non-functional requirements, acceptance criteria, traceability to tests |
+| [architecture](docs/architecture.md) | Module boundaries, data flow, the decisions behind them, concurrency and error handling |
+| [model](docs/model.md) | Black-Scholes assumptions, pricing formulas, Greeks, implied volatility |
+| [methods](docs/methods.md) | Tree construction, early exercise, Monte Carlo and variance reduction |
+| [benchmarks](docs/benchmarks.md) | Workloads, how to read the output, reference timings |
+| [post-analysis](docs/retrospective.md) | Measured results, defects found and fixed, open risks, next steps |
