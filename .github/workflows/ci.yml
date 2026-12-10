@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Doxygen (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y doxygen
+
+      - name: Install Doxygen (Windows)
+        if: runner.os == 'Windows'
+        run: choco install doxygen.install --no-progress -y
+
+      - name: Put Doxygen on PATH (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: '"C:\Program Files\doxygen\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append'
+
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release --parallel 2
+
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Benchmark
+        run: cmake --build build --config Release --target run_benchmarks
+
+      - name: Documentation
+        run: cmake --build build --config Release --target docs
+
+      - name: Keep the generated documentation
+        uses: actions/upload-artifact@v4
+        with:
+          name: doxygen-${{ runner.os }}
+          path: build/docs/html
+
+  publish:
+    name: Publish documentation
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Doxygen
+        run: sudo apt-get update && sudo apt-get install -y doxygen
+
+      - name: Build documentation
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --target docs
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/docs/html
+
+      - name: Deploy
+        id: deploy
+        uses: actions/deploy-pages@v4
